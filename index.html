@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>دانیال · محتوا، طراحی و سیستم‌سازی هوشمند</title>
-<meta name="claude:search" content="A minimal Persian one-page personal portfolio for a content creator and designer. It introduces the person and four capability areas: strategy and ideas, photo and video production, writing and design, and smart systems, followed by the path a client's project takes and a contact section. Monochrome, airy layout with a phone interface mockup in the hero and a bento grid of capabilities.">
+<meta name="claude:search" content="A minimal trilingual (Persian, English, German) one-page personal portfolio for a content creator and designer. It introduces the person, a scrolling skills ribbon, four capability areas led by smart systems, the path a client's project takes and contact buttons, with a language switcher. Monochrome, airy layout with an animated phone interface mockup and a bento grid.">
 <meta name="description" content="از ایده خام تا برندی که دیده می‌شه و مشتری میاره: استراتژی محتوا، تولید عکس و ویدیو، نوشتن و طراحی، و سیستم‌سازی هوشمند.">
 <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
@@ -15,62 +15,81 @@
 --bg:light-dark(#fafaf9,#0b0b0c);--surf:light-dark(#ffffff,#141416);--ink:light-dark(#0b0b0c,#f2f2f0);
 --mut:light-dark(#6b6b6f,#9a9aa0);--line:light-dark(#e8e8e5,#232326);--soft:light-dark(#f1f1ef,#1a1a1d);
 --acc:light-dark(#3346ff,#8c98ff);--inv:light-dark(#0b0b0c,#f2f2f0);--invi:light-dark(#fafaf9,#0b0b0c);
---r:20px;--sh:0 1px 2px rgb(0 0 0/.04),0 12px 40px -12px rgb(0 0 0/.12)}
+--r:22px;--sh:0 1px 2px rgb(0 0 0/.04),0 12px 40px -12px rgb(0 0 0/.14);--e:cubic-bezier(.2,.7,.2,1)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 Vazirmatn,Tahoma,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+[dir=ltr] body{line-height:1.65}
 a{color:inherit}
 .w{max-width:1160px;margin:auto;padding-inline:max(20px,4vw)}
-h1{font-size:clamp(36px,5.6vw,64px);line-height:1.15;font-weight:800;letter-spacing:-.01em;margin:0 0 20px}
-h2{font-size:clamp(28px,3.6vw,42px);line-height:1.2;font-weight:800;margin:0 0 12px}
+h1{font-size:clamp(38px,6vw,70px);line-height:1.12;font-weight:850;letter-spacing:-.015em;margin:0 0 22px}
+[dir=ltr] h1{letter-spacing:-.035em;line-height:1.04}
+h1 em{font-style:normal;color:var(--mut)}
+h2{font-size:clamp(28px,3.6vw,44px);line-height:1.2;font-weight:800;margin:0 0 12px}
+[dir=ltr] h2{letter-spacing:-.025em;line-height:1.1}
 h3{font-size:19px;line-height:1.4;font-weight:700;margin:0 0 8px}
 p{margin:0;max-width:62ch}
-.mut{color:var(--mut)}
-.btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:99px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line);background:var(--surf);transition:transform .2s,background .2s,border-color .2s}
-.btn:hover{transform:translateY(-1px);border-color:var(--mut)}
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 24px;border-radius:99px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line);background:var(--surf);transition:transform .25s var(--e),border-color .25s,box-shadow .25s;overflow:hidden;isolation:isolate}
+.btn:hover{transform:translateY(-2px);border-color:var(--mut);box-shadow:var(--sh)}
 .btn.pri{background:var(--inv);color:var(--invi);border-color:var(--inv)}
-.btn svg{width:18px;height:18px}
+.btn.pri::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,color-mix(in srgb,var(--invi) 22%,transparent) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s var(--e)}
+.btn.pri:hover::after{transform:translateX(120%)}
+.btn svg{width:18px;height:18px;flex:none;transition:transform .25s var(--e)}
+[dir=ltr] .arr{transform:scaleX(-1)}
+.btn:hover .arr{transform:translateX(-4px)}[dir=ltr] .btn:hover .arr{transform:scaleX(-1) translateX(-4px)}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:12px}
 
 /* nav */
-header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
 header.s{border-bottom-color:var(--line)}
-header .w{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
-.mark{width:38px;height:38px;border-radius:11px;background:var(--inv);display:grid;place-items:center}
+header .w{display:flex;align-items:center;justify-content:space-between;height:72px;gap:12px}
+.mark{width:38px;height:38px;border-radius:11px;background:var(--inv);display:grid;place-items:center;flex:none;transition:transform .4s var(--e)}
+.mark:hover{transform:rotate(-8deg) scale(1.05)}
 .mark i{width:12px;height:12px;border-radius:50%;background:var(--invi);box-shadow:8px -8px 0 -3px var(--acc)}
 nav{display:flex;gap:4px;align-items:center}
-nav a{text-decoration:none;font-size:15px;color:var(--mut);padding:10px 14px;border-radius:99px;transition:color .2s,background .2s}
+nav a{text-decoration:none;font-size:15px;color:var(--mut);padding:10px 14px;border-radius:99px;transition:color .2s,background .2s;white-space:nowrap}
 nav a:hover{color:var(--ink);background:var(--soft)}
-nav .btn{height:42px;margin-inline-start:8px;color:var(--invi)}
-@media(max-width:720px){nav a:not(.btn){display:none}}
+nav .btn{height:42px;margin-inline-start:6px;color:var(--invi);padding:0 18px}
+.lang{position:relative;display:grid;grid-template-columns:repeat(3,1fr);background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:3px;margin-inline-start:6px;direction:ltr}
+.lang button{all:unset;cursor:pointer;position:relative;z-index:1;font:600 12.5px/1 Vazirmatn,system-ui,sans-serif;letter-spacing:.02em;padding:9px 11px;text-align:center;color:var(--mut);border-radius:99px;transition:color .25s}
+.lang button[aria-pressed=true]{color:var(--ink)}
+.lang button:focus-visible{outline:2px solid var(--acc)}
+.lang i{position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/3);border-radius:99px;background:var(--surf);box-shadow:0 1px 3px rgb(0 0 0/.12);transition:transform .35s var(--e)}
+@media(max-width:760px){nav a:not(.btn){display:none}}
+@media(max-width:420px){nav .btn{display:none}}
 
 /* hero */
-.hero{padding-block:clamp(32px,5vw,72px) clamp(56px,8vw,110px)}
+.hero{padding-block:clamp(32px,5vw,72px) clamp(40px,6vw,80px)}
 .hero .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,80px);align-items:center}
-.status{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--mut);border:1px solid var(--line);background:var(--surf);border-radius:99px;padding:6px 14px 6px 16px;margin-bottom:28px}
-.status b{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 18%,transparent)}
+.status{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--mut);border:1px solid var(--line);background:var(--surf);border-radius:99px;padding:6px 16px;margin-bottom:28px}
+.status b{position:relative;width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.status b::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--acc)}
 .hero p.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mut);margin-bottom:36px}
 .acts{display:flex;flex-wrap:wrap;gap:12px}
 
-/* device mockup */
+/* device */
 .stage{position:relative;display:grid;place-items:center;padding:24px 0}
-.stage::before{content:"";position:absolute;inset:6% 4%;border-radius:40px;background:radial-gradient(60% 60% at 50% 40%,color-mix(in srgb,var(--acc) 14%,transparent),transparent 70%)}
-.phone{position:relative;width:min(300px,78vw);aspect-ratio:9/18.5;border-radius:44px;background:var(--surf);border:1px solid var(--line);box-shadow:var(--sh),0 40px 80px -30px rgb(0 0 0/.25);padding:14px;display:flex;flex-direction:column}
+.stage::before{content:"";position:absolute;inset:4% 2%;border-radius:48px;background:radial-gradient(55% 55% at 50% 45%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 70%)}
+.ring{position:absolute;width:min(440px,96%);aspect-ratio:1;border-radius:50%;border:1px dashed var(--line)}
+.phone{position:relative;width:min(300px,78vw);aspect-ratio:9/18.5;border-radius:44px;background:var(--surf);border:1px solid var(--line);box-shadow:var(--sh),0 40px 80px -30px rgb(0 0 0/.28);padding:14px;display:flex;flex-direction:column;transition:transform .2s ease-out;transform-style:preserve-3d}
 .scr{flex:1;border-radius:32px;background:var(--bg);overflow:hidden;padding:18px 16px;display:flex;flex-direction:column;gap:12px;font-size:12px;line-height:1.5}
 .isl{width:86px;height:24px;border-radius:99px;background:var(--inv);margin:0 auto 4px;opacity:.92}
 .top{display:flex;justify-content:space-between;align-items:center}
 .top b{font-size:15px}
 .av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--soft),var(--line));border:1px solid var(--line)}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--soft);border-radius:10px;padding:3px;font-size:11px;text-align:center}
-.seg span{padding:5px 0;border-radius:8px;color:var(--mut)}
-.seg span.on{background:var(--surf);color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgb(0 0 0/.08)}
+.seg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);background:var(--soft);border-radius:10px;padding:3px;font-size:11px;text-align:center}
+.seg span{position:relative;z-index:1;padding:5px 0;border-radius:8px;color:var(--mut);transition:color .3s}
+.seg span.on{color:var(--ink);font-weight:700}
+.seg i{position:absolute;top:3px;bottom:3px;inset-inline-start:3px;width:calc((100% - 6px)/3);border-radius:8px;background:var(--surf);box-shadow:0 1px 3px rgb(0 0 0/.1);transition:transform .45s var(--e)}
 .post{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:8px}
-.thumb{aspect-ratio:4/3.2;border-radius:10px;background:linear-gradient(160deg,var(--soft),color-mix(in srgb,var(--acc) 22%,var(--soft)));position:relative;overflow:hidden}
-.thumb::after{content:"";position:absolute;inset:auto 12px 12px auto;width:30px;height:30px;border-radius:50%;background:var(--surf);box-shadow:0 2px 8px rgb(0 0 0/.12)}
-.thumb::before{content:"";position:absolute;inset:auto 23px 21px auto;border:6px solid transparent;border-inline-end:0;border-left:9px solid var(--ink);z-index:1}
-.meta{display:flex;justify-content:space-between;align-items:center;padding:8px 4px 2px}
-.meta i{font-style:normal;font-size:10px;color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent);border-radius:99px;padding:2px 8px}
+.thumb{aspect-ratio:4/3.2;border-radius:10px;background:linear-gradient(160deg,var(--soft),color-mix(in srgb,var(--acc) 24%,var(--soft)));position:relative;overflow:hidden}
+.thumb::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,color-mix(in srgb,var(--surf) 45%,transparent) 50%,transparent 65%);transform:translateX(-100%)}
+.play{position:absolute;bottom:12px;right:12px;width:30px;height:30px;border-radius:50%;background:var(--surf);box-shadow:0 2px 8px rgb(0 0 0/.12);display:grid;place-items:center}
+.play::before{content:"";border:6px solid transparent;border-right:0;border-left:9px solid var(--ink);margin-left:3px}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:8px 4px 2px}
+.meta b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta i{font-style:normal;font-size:10px;color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent);border-radius:99px;padding:2px 8px;white-space:nowrap}
 .ln{height:7px;border-radius:9px;background:var(--soft);margin:6px 4px 0}
 .ln.s{width:60%}
 .prog{display:flex;flex-direction:column;gap:6px;background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
@@ -79,181 +98,282 @@ nav .btn{height:42px;margin-inline-start:8px;color:var(--invi)}
 .bar b{display:block;height:100%;width:72%;background:var(--inv);border-radius:9px}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chips span{border:1px solid var(--line);border-radius:99px;padding:2px 9px;font-size:10.5px;color:var(--mut)}
-.fl{position:absolute;background:var(--surf);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);padding:12px 14px;font-size:13px;line-height:1.5;display:flex;gap:10px;align-items:center}
+.fl{position:absolute;background:var(--surf);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);padding:12px 14px;font-size:13px;line-height:1.5;display:flex;gap:10px;align-items:center;white-space:nowrap}
 .fl small{display:block;color:var(--mut);font-size:12px}
-.fl .ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--soft)}
+.fl .ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--soft);flex:none}
 .fl .ic svg{width:16px;height:16px}
-.f1{top:44%;inset-inline-start:-4%}
-.f2{bottom:14%;inset-inline-end:-4%}
+.f1{top:42%;inset-inline-start:-2%}
+.f2{bottom:12%;inset-inline-end:0}
 .f2 .ic{background:var(--inv);color:var(--invi)}
-@media(prefers-reduced-motion:no-preference){.f1{animation:fl 6s ease-in-out infinite}.f2{animation:fl 7s ease-in-out -2s infinite}@keyframes fl{50%{transform:translateY(-8px)}}}
-@media(max-width:880px){.hero .w{grid-template-columns:minmax(0,1fr)}.f1{inset-inline-start:0}.f2{inset-inline-end:0}}
+@media(max-width:880px){.hero .w{grid-template-columns:minmax(0,1fr)}}
+
+/* ribbon */
+.rib{border-block:1px solid var(--line);overflow:hidden;padding-block:18px;background:var(--surf);direction:ltr}
+.track{display:flex;width:max-content}
+.track div{display:flex;flex:none}
+.track span{font-size:clamp(18px,2vw,24px);font-weight:700;white-space:nowrap;padding-inline:22px;display:inline-flex;align-items:center;gap:44px}
+.track span::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.track span:nth-child(even){color:var(--mut);font-weight:500}
 
 /* sections */
-section{padding-block:clamp(64px,9vw,120px);border-top:1px solid var(--line)}
-.hd{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:44px}.hd>div{max-width:760px}
+section{padding-block:clamp(64px,9vw,120px)}
+section+section{border-top:1px solid var(--line)}
+.hd{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:44px}.hd>div{max-width:780px}
 .hd p{color:var(--mut)}
-.k{font-size:14px;color:var(--mut);margin-bottom:10px;display:block}
+.k{font-size:14px;color:var(--mut);margin-bottom:10px;display:inline-flex;align-items:center;gap:8px}
+.k::before{content:"";width:18px;height:1px;background:var(--mut)}
 
 .bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
-.cap{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:14px;transition:transform .25s,box-shadow .25s,border-color .25s;grid-column:span 2}
-.cap:hover{transform:translateY(-3px);box-shadow:var(--sh);border-color:color-mix(in srgb,var(--mut) 40%,var(--line))}
-.cap .ic{width:44px;height:44px;border-radius:13px;background:var(--soft);display:grid;place-items:center}
+.cap{--x:50%;--y:0%;position:relative;background:var(--surf);border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:14px;transition:transform .35s var(--e),box-shadow .35s,border-color .35s;grid-column:span 2;overflow:hidden;isolation:isolate}
+.cap::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .35s;background:radial-gradient(320px circle at var(--x) var(--y),color-mix(in srgb,var(--acc) 10%,transparent),transparent 70%)}
+.cap:hover{transform:translateY(-4px);box-shadow:var(--sh);border-color:color-mix(in srgb,var(--mut) 40%,var(--line))}
+.cap:hover::before{opacity:1}
+.cap .ic{width:46px;height:46px;border-radius:14px;background:var(--soft);display:grid;place-items:center;transition:transform .4s var(--e),background .3s,color .3s}
+.cap:hover .ic{transform:rotate(-6deg) scale(1.06);background:var(--inv);color:var(--invi)}
 .cap .ic svg{width:22px;height:22px}
 .cap p{color:var(--mut)}
 .cap ul{list-style:none;padding:0;margin:auto 0 0;display:flex;flex-wrap:wrap;gap:8px;padding-top:6px}
 .cap li{font-size:13.5px;border:1px solid var(--line);border-radius:99px;padding:4px 12px;color:var(--mut)}
-.cap.ai{grid-column:span 6;background:var(--inv);color:var(--invi);border-color:var(--inv);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;padding:clamp(28px,4vw,44px)}
+.cap.ai{grid-column:span 6;background:var(--inv);color:var(--invi);border-color:var(--inv);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;padding:clamp(28px,4vw,48px)}
+.cap.ai::before{background:radial-gradient(420px circle at var(--x) var(--y),color-mix(in srgb,var(--acc) 30%,transparent),transparent 70%)}
+.cap.ai:hover{transform:none}
 .cap.ai p{color:color-mix(in srgb,var(--invi) 65%,transparent)}
-.cap.ai .ic{background:color-mix(in srgb,var(--invi) 10%,transparent)}
 .cap.ai li{border-color:color-mix(in srgb,var(--invi) 18%,transparent);color:color-mix(in srgb,var(--invi) 75%,transparent)}
-.cap.ai h3{font-size:clamp(22px,2.4vw,28px)}
+.cap.ai h3{font-size:clamp(24px,2.6vw,32px)}
 .badge{align-self:flex-start;font-size:12.5px;border-radius:99px;padding:3px 12px;background:var(--acc);color:#fff}
-.flow{display:flex;flex-direction:column;gap:10px}
-.flow div{display:flex;align-items:center;gap:12px;border:1px solid color-mix(in srgb,var(--invi) 14%,transparent);border-radius:14px;padding:12px 16px;font-size:14.5px}
-.flow div span{margin-inline-start:auto;font-size:12.5px;color:color-mix(in srgb,var(--invi) 55%,transparent)}
-.flow b{width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.flow{position:relative;display:flex;flex-direction:column;gap:10px}
+.flow div{position:relative;display:flex;align-items:center;gap:12px;border:1px solid color-mix(in srgb,var(--invi) 14%,transparent);border-radius:14px;padding:12px 16px;font-size:14.5px;transition:border-color .4s,background .4s}
+.flow div.on{border-color:color-mix(in srgb,var(--acc) 70%,transparent);background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.flow div span:last-child{margin-inline-start:auto;font-size:12.5px;color:color-mix(in srgb,var(--invi) 55%,transparent)}
+.flow b{width:8px;height:8px;border-radius:50%;background:color-mix(in srgb,var(--invi) 30%,transparent);transition:background .4s,box-shadow .4s;flex:none}
+.flow div.on b{background:var(--acc);box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 25%,transparent)}
 @media(max-width:980px){.cap,.cap.ai{grid-column:span 6}.cap.ai{grid-template-columns:minmax(0,1fr)}}
 
-.fields{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:40px;color:var(--mut);font-size:15px;align-items:center}
-.fields b{color:var(--ink);font-weight:600}
-
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s;border:1px solid var(--line);border-radius:var(--r);background:var(--surf);overflow:hidden}
-.st{padding:28px;border-inline-start:1px solid var(--line);position:relative}
+.steps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));counter-reset:s;border:1px solid var(--line);border-radius:var(--r);background:var(--surf);overflow:hidden}
+.st{padding:28px;border-inline-start:1px solid var(--line);position:relative;transition:background .3s}
+.st:hover{background:var(--soft)}
 .st:first-child{border-inline-start:0}
-.st::before{counter-increment:s;content:counter(s,persian);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);font-weight:700;font-size:14px;margin-bottom:18px}
+.st::before{counter-increment:s;content:counter(s,persian);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);font-weight:700;font-size:14px;margin-bottom:18px;background:var(--bg);transition:background .3s,color .3s,border-color .3s}
+[dir=ltr] .st::before{content:counter(s)}
+.st:hover::before{background:var(--inv);color:var(--invi);border-color:var(--inv)}
 .st p{color:var(--mut);font-size:15px}
 @media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.st:nth-child(3){border-inline-start:0}.st:nth-child(n+3){border-top:1px solid var(--line)}}
 @media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}.st{border-inline-start:0!important}.st+.st{border-top:1px solid var(--line)}}
+.goal{margin-top:28px;font-size:clamp(18px,1.8vw,22px);max-width:none}.goal b{color:var(--acc)}
 
-.goal{margin-top:28px;font-size:clamp(18px,1.8vw,21px);max-width:none}.goal b{color:var(--acc)}
-.cta{text-align:center}
-.cta h2{font-size:clamp(32px,5vw,56px);margin-bottom:16px}
+.cta{text-align:center;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;left:50%;top:50%;width:min(900px,140vw);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--acc) 12%,transparent),transparent);pointer-events:none}
+.cta .w{position:relative}
+.cta h2{font-size:clamp(34px,5.4vw,64px);margin-bottom:16px}
 .cta p{margin:0 auto 36px;color:var(--mut)}
 .cta .acts{justify-content:center}
 footer{border-top:1px solid var(--line);padding-block:28px;font-size:14px;color:var(--mut)}
 footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* motion */
+@media(prefers-reduced-motion:no-preference){
+.status b::after{animation:pulse 2s ease-out infinite}@keyframes pulse{to{transform:scale(3);opacity:0}}
+.f1{animation:fl 6s ease-in-out infinite}.f2{animation:fl 7s ease-in-out -2s infinite}@keyframes fl{50%{transform:translateY(-10px)}}
+.ring{animation:spin 60s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.thumb::before{animation:shine 3.5s ease-in-out infinite}@keyframes shine{60%,100%{transform:translateX(100%)}}
+.bar b{animation:grow 4s var(--e) infinite}@keyframes grow{0%{width:8%}60%,100%{width:72%}}
+.track{animation:mq 38s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+.rib:hover .track{animation-play-state:paused}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--e),transform .8s var(--e)}
+.js .rv.in{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
 
 <header id="hdr"><div class="w">
-<a href="#" class="mark" aria-label="بالای صفحه"><i></i></a>
-<nav aria-label="منو">
-<a href="#cap">توانایی‌ها</a>
-<a href="#how">مسیر همکاری</a>
-<a href="#contact" class="btn pri">شروع همکاری</a>
+<a href="#" class="mark" aria-label="Top"><i></i></a>
+<nav aria-label="Menu">
+<a href="#cap" data-k="nav_cap">توانایی‌ها</a>
+<a href="#how" data-k="nav_how">مسیر همکاری</a>
+<a href="#contact" class="btn pri" data-k="nav_cta">شروع همکاری</a>
+<div class="lang" role="group" aria-label="Language"><i></i><button type="button" id="l-fa" data-l="fa" aria-pressed="true">FA</button><button type="button" id="l-en" data-l="en" aria-pressed="false">EN</button><button type="button" id="l-de" data-l="de" aria-pressed="false">DE</button></div>
 </nav>
 </div></header>
 
 <main>
 <div class="hero"><div class="w">
 <div>
-<span class="status"><b></b>پذیرش پروژه جدید</span>
-<h1>محتوا و طراحی، از ایده تا انتشار</h1>
-<p class="lead">من دانیال‌ام. کنار کسب‌وکارت می‌مونم تا از یه ایده خام به برندی برسی که دیده می‌شه و مشتری میاره. برنامه، عکس و ویدیو، متن و طراحی، همه با یک سلیقه و روی یک سیستم منظم.</p>
+<span class="status"><b></b><span data-k="status">پذیرش پروژه جدید</span></span>
+<h1 data-k="h1">محتوا و طراحی، <em>از ایده تا انتشار</em></h1>
+<p class="lead" data-k="lead">من دانیال‌ام. کنار کسب‌وکارت می‌مونم تا از یه ایده خام به برندی برسی که دیده می‌شه و مشتری میاره. برنامه، عکس و ویدیو، متن و طراحی، همه با یک سلیقه و روی یک سیستم منظم.</p>
 <div class="acts">
-<a href="#contact" class="btn pri">گفت‌وگو درباره پروژه
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
-<a href="#how" class="btn">مسیر همکاری</a>
+<a href="#contact" class="btn pri"><span data-k="b_talk">گفت‌وگو درباره پروژه</span>
+<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+<a href="#how" class="btn" data-k="b_how">مسیر همکاری</a>
 </div>
 </div>
 
 <div class="stage" aria-hidden="true">
-<div class="phone"><div class="scr">
+<div class="ring"></div>
+<div class="phone" id="phone"><div class="scr">
 <div class="isl"></div>
-<div class="top"><b>برنامه این هفته</b><span class="av"></span></div>
-<div class="seg"><span>ایده</span><span class="on">تولید</span><span>انتشار</span></div>
+<div class="top"><b data-k="ph_t">برنامه این هفته</b><span class="av"></span></div>
+<div class="seg" id="seg"><i></i><span data-k="seg1">ایده</span><span class="on" data-k="seg2">تولید</span><span data-k="seg3">انتشار</span></div>
 <div class="post">
-<div class="thumb"></div>
-<div class="meta"><b>ریل معرفی محصول</b><i>آماده تدوین</i></div>
+<div class="thumb"><span class="play"></span></div>
+<div class="meta"><b data-k="ph_post">ریل معرفی محصول</b><i data-k="ph_tag">آماده تدوین</i></div>
 <div class="ln"></div><div class="ln s"></div>
 </div>
-<div class="prog"><div><span>پیشرفت هفته</span><span>۷۲٪</span></div><div class="bar"><b></b></div></div>
-<div class="chips"><span>عکاسی</span><span>کپشن</span><span>موشن</span><span>سئو</span></div>
+<div class="prog"><div><span data-k="ph_prog">پیشرفت هفته</span><span data-k="ph_pct">۷۲٪</span></div><div class="bar"><b></b></div></div>
+<div class="chips"><span data-k="ch1">عکاسی</span><span data-k="ch2">کپشن</span><span data-k="ch3">موشن</span><span data-k="ch4">سئو</span></div>
 </div></div>
-<div class="fl f1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div>کپشن تأیید شد<small>همین الان</small></div></div>
-<div class="fl f2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></span><div>۴ ایده جدید<small>آماده بررسی</small></div></div>
+<div class="fl f1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><span data-k="f1">کپشن تأیید شد</span><small data-k="f1s">همین الان</small></div></div>
+<div class="fl f2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></span><div><span data-k="f2">۴ ایده جدید</span><small data-k="f2s">آماده بررسی</small></div></div>
 </div>
 </div></div>
 
+<div class="rib" aria-hidden="true"><div class="track" id="track"></div></div>
+
 <section id="cap"><div class="w">
-<div class="hd">
-<div><span class="k">توانایی‌ها</span><h2>کسب‌وکارت هرچی باشه، براش سیستمی می‌سازیم که هر هفته دیده بشه و مشتری بیاره</h2></div>
-<p>کلینیک، رستوران، فروشگاه یا خدمات؛ روش یکیه. به‌جای هماهنگ‌کردن چند نفر، یک نفر کل سیستم رو می‌سازه و جلو می‌بره.</p>
+<div class="hd rv">
+<div><span class="k" data-k="cap_k">توانایی‌ها</span><h2 data-k="cap_h">کسب‌وکارت هرچی باشه، براش سیستمی می‌سازیم که هر هفته دیده بشه و مشتری بیاره</h2></div>
+<p data-k="cap_p">کلینیک، رستوران، فروشگاه یا خدمات؛ روش یکیه. به‌جای هماهنگ‌کردن چند نفر، یک نفر کل سیستم رو می‌سازه و جلو می‌بره.</p>
 </div>
 
 <div class="bento">
-<article class="cap ai">
+<article class="cap ai rv">
 <div style="display:flex;flex-direction:column;gap:14px">
-<span class="badge">تخصص اصلی</span>
-<h3>سیستم‌سازی هوشمند</h3>
-<p>تخصص من ساختن سیستم محتواییه که خودش کار می‌کنه: هر هفته، سر وقت و با کیفیت ثابت، برندت رو جلوی چشم مشتری نگه می‌داره. تو درگیر جزئیات نمی‌شی و پیجت هیچ‌وقت عقب نمی‌افته. سه بخش پایین، قطعه‌های همین سیستم‌اند.</p>
-<ul><li>روند اختصاصی برند تو</li><li>خروجی بیشتر، زمان کمتر</li><li>کیفیت ثابت</li></ul>
+<span class="badge" data-k="ai_b">تخصص اصلی</span>
+<h3 data-k="ai_h">سیستم‌سازی هوشمند</h3>
+<p data-k="ai_p">تخصص من ساختن سیستم محتواییه که خودش کار می‌کنه: هر هفته، سر وقت و با کیفیت ثابت، برندت رو جلوی چشم مشتری نگه می‌داره. تو درگیر جزئیات نمی‌شی و پیجت هیچ‌وقت عقب نمی‌افته. سه بخش پایین، قطعه‌های همین سیستم‌اند.</p>
+<ul><li data-k="ai_l1">روند اختصاصی برند تو</li><li data-k="ai_l2">خروجی بیشتر، زمان کمتر</li><li data-k="ai_l3">کیفیت ثابت</li></ul>
 </div>
-<div class="flow" aria-hidden="true">
-<div><b></b>شناخت برند تو<span>شروع</span></div>
-<div><b></b>برنامه و ایده‌های هر هفته<span>منظم</span></div>
-<div><b></b>تولید و بازبینی دقیق<span>با کیفیت</span></div>
-<div><b></b>انتشار سر وقت<span>همیشه</span></div>
+<div class="flow" id="flow" aria-hidden="true">
+<div class="on"><b></b><span class="t" data-k="fw1">شناخت برند تو</span><span data-k="fs1">شروع</span></div>
+<div><b></b><span class="t" data-k="fw2">برنامه و ایده‌های هر هفته</span><span data-k="fs2">منظم</span></div>
+<div><b></b><span class="t" data-k="fw3">تولید و بازبینی دقیق</span><span data-k="fs3">با کیفیت</span></div>
+<div><b></b><span class="t" data-k="fw4">انتشار سر وقت</span><span data-k="fs4">همیشه</span></div>
 </div>
 </article>
-<article class="cap">
+
+<article class="cap rv">
 <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>
-<h3>استراتژی و ایده</h3>
-<p>پیجت یه مسیر روشن پیدا می‌کنه. دیگه پست برای پرکردن جای خالی نیست؛ هر محتوا یا دیده‌شدن میاره یا فروش.</p>
-<ul><li>برنامه و تقویم محتوا</li><li>ایده‌پردازی هفتگی</li><li>ترند متناسب با برند</li></ul>
+<h3 data-k="c1h">استراتژی و ایده</h3>
+<p data-k="c1p">پیجت یه مسیر روشن پیدا می‌کنه. دیگه پست برای پرکردن جای خالی نیست؛ هر محتوا یا دیده‌شدن میاره یا فروش.</p>
+<ul><li data-k="c1a">برنامه و تقویم محتوا</li><li data-k="c1b">ایده‌پردازی هفتگی</li><li data-k="c1c">ترند متناسب با برند</li></ul>
 </article>
 
-<article class="cap">
+<article class="cap rv">
 <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/></svg></span>
-<h3>تولید عکس و ویدیو</h3>
-<p>تصویری که برندت رو همون‌قدر حرفه‌ای نشون می‌ده که هست. از برنامه شوت تا تدوین نهایی، بدون اینکه درگیر جزئیاتش بشی.</p>
-<ul><li>عکاسی محصول و غذا</li><li>فیلمبرداری ریلز</li><li>تدوین و موشن</li></ul>
+<h3 data-k="c2h">تولید عکس و ویدیو</h3>
+<p data-k="c2p">تصویری که برندت رو همون‌قدر حرفه‌ای نشون می‌ده که هست. از برنامه شوت تا تدوین نهایی، بدون اینکه درگیر جزئیاتش بشی.</p>
+<ul><li data-k="c2a">عکاسی محصول و غذا</li><li data-k="c2b">فیلمبرداری ریلز</li><li data-k="c2c">تدوین و موشن</li></ul>
 </article>
 
-<article class="cap">
+<article class="cap rv">
 <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>
-<h3>نوشتن و طراحی</h3>
-<p>متنی که خونده می‌شه و طراحی‌ای که اعتماد می‌سازه؛ از کپشن و سایت تا رابط کاربری.</p>
-<ul><li>کپشن و کپی‌رایتینگ</li><li>سئو و مقاله سایت</li><li>کاروسل و کاور</li><li>طراحی UI</li></ul>
+<h3 data-k="c3h">نوشتن و طراحی</h3>
+<p data-k="c3p">متنی که خونده می‌شه و طراحی‌ای که اعتماد می‌سازه؛ از کپشن و سایت تا رابط کاربری.</p>
+<ul><li data-k="c3a">کپشن و کپی‌رایتینگ</li><li data-k="c3b">سئو و مقاله سایت</li><li data-k="c3c">کاروسل و کاور</li><li data-k="c3d">طراحی UI</li></ul>
 </article>
-
-
 </div>
 </div></section>
 
 <section id="how"><div class="w">
-<div class="hd">
-<div><span class="k">مسیر همکاری</span><h2>پروژه‌ات از کجا شروع می‌شه و به کجا می‌رسه</h2></div>
+<div class="hd rv">
+<div><span class="k" data-k="how_k">مسیر همکاری</span><h2 data-k="how_h">پروژه‌ات از کجا شروع می‌شه و به کجا می‌رسه</h2></div>
 </div>
-<div class="steps">
-<div class="st"><h3>شناخت</h3><p>می‌فهمیم الان کجایی، مخاطبت کیه و دقیقاً به کجا می‌خوای برسی.</p></div>
-<div class="st"><h3>برنامه</h3><p>یه نقشه روشن داری: چی، کی و برای چه هدفی منتشر می‌شه.</p></div>
-<div class="st"><h3>تولید</h3><p>عکس، ویدیو، متن و طراحی، همه با یک صدا و یک سلیقه.</p></div>
-<div class="st"><h3>رشد</h3><p>نتیجه رو می‌سنجیم و هر ماه یه قدم جلوتر می‌ریم.</p></div>
+<div class="steps rv">
+<div class="st"><h3 data-k="s1h">شناخت</h3><p data-k="s1p">می‌فهمیم الان کجایی، مخاطبت کیه و دقیقاً به کجا می‌خوای برسی.</p></div>
+<div class="st"><h3 data-k="s2h">برنامه</h3><p data-k="s2p">یه نقشه روشن داری: چی، کی و برای چه هدفی منتشر می‌شه.</p></div>
+<div class="st"><h3 data-k="s3h">تولید</h3><p data-k="s3p">عکس، ویدیو، متن و طراحی، همه با یک صدا و یک سلیقه.</p></div>
+<div class="st"><h3 data-k="s4h">رشد</h3><p data-k="s4p">نتیجه رو می‌سنجیم و هر ماه یه قدم جلوتر می‌ریم.</p></div>
 </div>
-<p class="goal"><b>جایی که می‌رسی:</b> برندی منظم و حرفه‌ای که مخاطب بهش اعتماد می‌کنه و دنبال‌کننده رو به مشتری تبدیل می‌کنه.</p>
+<p class="goal rv" data-k="goal"><b>جایی که می‌رسی:</b> برندی منظم و حرفه‌ای که مخاطب بهش اعتماد می‌کنه و دنبال‌کننده رو به مشتری تبدیل می‌کنه.</p>
 </div></section>
 
-<section id="contact" class="cta"><div class="w">
-<h2>پروژه‌ای در ذهن داری؟</h2>
-<p>یک پیام کافیه. درباره کسب‌وکارت بگو تا ببینیم از کجا شروع کنیم.</p>
+<section id="contact" class="cta"><div class="w rv">
+<h2 data-k="cta_h">پروژه‌ای در ذهن داری؟</h2>
+<p data-k="cta_p">یک پیام کافیه. درباره کسب‌وکارت بگو تا ببینیم از کجا شروع کنیم.</p>
 <div class="acts">
-<a class="btn pri" href="https://instagram.com/dlr_creative" target="_blank" rel="noopener">اینستاگرام
+<a class="btn pri" href="https://instagram.com/dlr_creative" target="_blank" rel="noopener"><span data-k="ct_ig">اینستاگرام</span>
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
-<a class="btn" href="tel:+989011700961">تماس
+<a class="btn" href="tel:+989011700961"><span data-k="ct_tel">تماس</span>
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></a>
-<a class="btn" href="mailto:dlrdanial@gmail.com">ایمیل
+<a class="btn" href="mailto:dlrdanial@gmail.com"><span data-k="ct_mail">ایمیل</span>
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></svg></a>
 </div>
 </div></section>
 </main>
 
-<footer><div class="w"><span>© ۱۴۰۵ · <a href="https://instagram.com/dlr_creative" target="_blank" rel="noopener" dir="ltr" style="text-decoration:none">@dlr_creative</a></span><span>محتوا · طراحی · سیستم‌سازی هوشمند</span></div></footer>
+<footer><div class="w"><span><span data-k="yr">© ۱۴۰۵</span> · <a href="https://instagram.com/dlr_creative" target="_blank" rel="noopener" dir="ltr" style="text-decoration:none">@dlr_creative</a></span><span data-k="foot">محتوا · طراحی · سیستم‌سازی هوشمند</span></div></footer>
 
 <script>
-{const h=document.getElementById('hdr');const f=()=>h.classList.toggle('s',scrollY>8);addEventListener('scroll',f,{passive:true});f()}
+{
+const R={fa:"استراتژی محتوا|عکاسی|فیلمبرداری|تدوین|موشن|کپی‌رایتینگ|سئو|طراحی UI|سیستم‌سازی هوشمند",
+en:"Content strategy|Photography|Videography|Editing|Motion design|Copywriting|SEO|UI design|Smart systems",
+de:"Content-Strategie|Fotografie|Videografie|Schnitt|Motion Design|Copywriting|SEO|UI-Design|Smarte Systeme"};
+const T={en:{title:"Danial · Content, design & smart systems",desc:"From a rough idea to a brand people notice and buy from: content strategy, photo and video, copy and design, and smart systems.",
+nav_cap:"Capabilities",nav_how:"How we work",nav_cta:"Start a project",status:"Open for new projects",
+h1:"Content and design, <em>from idea to launch</em>",
+lead:"I'm Danial. I work alongside your business to take you from a rough idea to a brand people notice and buy from. Strategy, photo and video, copy and design, all with one taste and on one well-run system.",
+b_talk:"Talk about your project",b_how:"How we work",ph_t:"This week's plan",seg1:"Idea",seg2:"Production",seg3:"Publish",ph_post:"Product launch reel",ph_tag:"Ready to edit",ph_prog:"Weekly progress",ph_pct:"72%",ch1:"Photo",ch2:"Captions",ch3:"Motion",ch4:"SEO",f1:"Caption approved",f1s:"Just now",f2:"4 new ideas",f2s:"Ready to review",
+cap_k:"Capabilities",cap_h:"Whatever your business, we build a system that gets it seen every week and brings in customers",cap_p:"Clinic, restaurant, shop or service: the method is the same. Instead of coordinating several people, one person builds and runs the whole system.",
+ai_b:"Core specialty",ai_h:"Smart systems",ai_p:"My specialty is building a content system that runs itself. Every week, on time and at consistent quality, it keeps your brand in front of customers. You stay out of the details and your page never falls behind. The three parts below are pieces of this system.",
+ai_l1:"A workflow built for your brand",ai_l2:"More output, less time",ai_l3:"Consistent quality",fw1:"Getting to know your brand",fs1:"Start",fw2:"Weekly plan and ideas",fs2:"Steady",fw3:"Production and careful review",fs3:"Quality",fw4:"Published on time",fs4:"Always",
+c1h:"Strategy & ideas",c1p:"Your page gets a clear direction. No more posting just to fill a gap: every piece brings either reach or sales.",c1a:"Content plan & calendar",c1b:"Weekly ideation",c1c:"Trends that fit your brand",
+c2h:"Photo & video production",c2p:"Visuals that show your brand as professional as it really is. From shoot planning to the final edit, without you getting stuck in the details.",c2a:"Product & food photography",c2b:"Reels videography",c2c:"Editing & motion",
+c3h:"Writing & design",c3p:"Copy that gets read and design that builds trust, from captions and websites to user interfaces.",c3a:"Captions & copywriting",c3b:"SEO & web articles",c3c:"Carousels & covers",c3d:"UI design",
+how_k:"How we work",how_h:"Where your project starts, and where it ends up",s1h:"Discover",s1p:"We work out where you are now, who your audience is and exactly where you want to go.",s2h:"Plan",s2p:"You get a clear map: what goes out, when, and why.",s3h:"Produce",s3p:"Photo, video, copy and design, all in one voice and one style.",s4h:"Grow",s4p:"We measure results and move one step further every month.",
+goal:"<b>Where you end up:</b> an organized, professional brand that people trust, turning followers into customers.",
+cta_h:"Have a project in mind?",cta_p:"One message is enough. Tell me about your business and we'll work out where to start.",ct_ig:"Instagram",ct_tel:"Call",ct_mail:"Email",yr:"© 2026",foot:"Content · Design · Smart systems"},
+de:{title:"Danial · Content, Design & smarte Systeme",desc:"Von der ersten Idee zur Marke, die gesehen wird und Kunden bringt: Content-Strategie, Foto und Video, Text und Design und smarte Systeme.",
+nav_cap:"Leistungen",nav_how:"Zusammenarbeit",nav_cta:"Projekt starten",status:"Offen für neue Projekte",
+h1:"Content und Design, <em>von der Idee bis zum Launch</em>",
+lead:"Ich bin Danial. Ich begleite dein Unternehmen von der ersten Idee bis zu einer Marke, die gesehen wird und Kunden bringt. Strategie, Foto und Video, Text und Design, alles aus einem Guss und auf einem durchdachten System.",
+b_talk:"Über dein Projekt sprechen",b_how:"Zusammenarbeit",ph_t:"Plan dieser Woche",seg1:"Idee",seg2:"Produktion",seg3:"Posten",ph_post:"Produkt-Reel",ph_tag:"Bereit zum Schnitt",ph_prog:"Wochenfortschritt",ph_pct:"72 %",ch1:"Foto",ch2:"Captions",ch3:"Motion",ch4:"SEO",f1:"Caption freigegeben",f1s:"Gerade eben",f2:"4 neue Ideen",f2s:"Bereit zur Prüfung",
+cap_k:"Leistungen",cap_h:"Egal, was dein Business ist: Wir bauen ein System, das dich jede Woche sichtbar macht und Kunden bringt",cap_p:"Praxis, Restaurant, Shop oder Dienstleistung: Die Methode ist dieselbe. Statt mehrere Leute zu koordinieren, baut und betreibt eine Person das ganze System.",
+ai_b:"Kernkompetenz",ai_h:"Smarte Systeme",ai_p:"Meine Spezialität ist ein Content-System, das von selbst läuft. Jede Woche, pünktlich und in gleichbleibender Qualität, hält es deine Marke im Blick deiner Kunden. Du musst dich nicht um Details kümmern, und dein Kanal fällt nie zurück. Die drei Bereiche unten sind Teile dieses Systems.",
+ai_l1:"Ein Ablauf, gebaut für deine Marke",ai_l2:"Mehr Output, weniger Zeit",ai_l3:"Gleichbleibende Qualität",fw1:"Deine Marke verstehen",fs1:"Start",fw2:"Wochenplan und Ideen",fs2:"Regelmäßig",fw3:"Produktion und sorgfältige Prüfung",fs3:"Qualität",fw4:"Pünktlich veröffentlicht",fs4:"Immer",
+c1h:"Strategie & Ideen",c1p:"Dein Kanal bekommt eine klare Richtung. Kein Posten mehr, nur um Lücken zu füllen: Jeder Beitrag bringt Reichweite oder Umsatz.",c1a:"Content-Plan & Kalender",c1b:"Wöchentliche Ideenfindung",c1c:"Trends, die zu dir passen",
+c2h:"Foto- & Videoproduktion",c2p:"Bilder, die deine Marke so professionell zeigen, wie sie ist. Von der Shooting-Planung bis zum finalen Schnitt, ohne dass du dich um Details kümmern musst.",c2a:"Produkt- & Food-Fotografie",c2b:"Reels-Videografie",c2c:"Schnitt & Motion",
+c3h:"Text & Design",c3p:"Texte, die gelesen werden, und Design, das Vertrauen schafft: von Captions und Websites bis zu Benutzeroberflächen.",c3a:"Captions & Copywriting",c3b:"SEO & Website-Artikel",c3c:"Karussells & Cover",c3d:"UI-Design",
+how_k:"Zusammenarbeit",how_h:"Wo dein Projekt beginnt und wo es ankommt",s1h:"Verstehen",s1p:"Wir klären, wo du stehst, wer deine Zielgruppe ist und wohin du genau willst.",s2h:"Planen",s2p:"Du bekommst einen klaren Plan: was, wann und mit welchem Ziel veröffentlicht wird.",s3h:"Produzieren",s3p:"Foto, Video, Text und Design, alles mit einer Stimme und einem Stil.",s4h:"Wachsen",s4p:"Wir messen die Ergebnisse und gehen jeden Monat einen Schritt weiter.",
+goal:"<b>Wo du ankommst:</b> eine klare, professionelle Marke, der Menschen vertrauen und die Follower zu Kunden macht.",
+cta_h:"Hast du ein Projekt im Kopf?",cta_p:"Eine Nachricht genügt. Erzähl mir von deinem Business, und wir finden heraus, wo wir anfangen.",ct_ig:"Instagram",ct_tel:"Anrufen",ct_mail:"E-Mail",yr:"© 2026",foot:"Content · Design · Smarte Systeme"}};
+const els=[...document.querySelectorAll('[data-k]')];
+const fa={title:document.title,desc:document.querySelector('meta[name=description]').content};
+els.forEach(e=>fa[e.dataset.k]=e.innerHTML);T.fa=fa;
+const root=document.documentElement,track=document.getElementById('track'),pill=document.querySelector('.lang i'),btns=[...document.querySelectorAll('.lang button')];
+const ribbon=l=>{const row='<div>'+R[l].split('|').map(s=>'<span>'+s+'</span>').join('')+'</div>';track.innerHTML=row+row};
+function set(l,save){if(!T[l])l='fa';const d=T[l];
+root.lang=l;root.dir=l==='fa'?'rtl':'ltr';
+els.forEach(e=>{if(d[e.dataset.k]!=null)e.innerHTML=d[e.dataset.k]});
+document.title=d.title;document.querySelector('meta[name=description]').content=d.desc;
+ribbon(l);
+const i=btns.findIndex(b=>b.dataset.l===l);btns.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));pill.style.transform='translateX('+(i*100)+'%)';
+if(save){try{localStorage.setItem('lang',l)}catch(e){}}}
+btns.forEach(b=>b.addEventListener('click',()=>set(b.dataset.l,true)));
+let start='fa';try{start=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lang')||'fa'}catch(e){}
+set(start,false);
+
+const h=document.getElementById('hdr');const sc=()=>h.classList.toggle('s',scrollY>8);addEventListener('scroll',sc,{passive:true});sc();
+
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!calm){
+root.classList.add('js');
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach((e,n)=>{e.style.transitionDelay=(e.classList.contains('cap')?(n%3)*80:0)+'ms';io.observe(e)});
+
+const seg=document.getElementById('seg'),sp=[...seg.querySelectorAll('span')],si=seg.querySelector('i');let k=1;
+const flow=[...document.querySelectorAll('#flow div')];let f=0;
+const tick=()=>{k=(k+1)%3;sp.forEach((s,j)=>s.classList.toggle('on',j===k));si.style.transform='translateX('+(root.dir==='rtl'?-k*100:k*100)+'%)';
+flow.forEach((d,j)=>d.classList.toggle('on',j===f));f=(f+1)%flow.length};
+si.style.transform='translateX('+(root.dir==='rtl'?-100:100)+'%)';
+btns.forEach(b=>b.addEventListener('click',()=>{si.style.transform='translateX('+(root.dir==='rtl'?-k*100:k*100)+'%)'}));
+setInterval(tick,2200);
+
+document.querySelectorAll('.cap').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',(e.clientX-r.left)+'px');c.style.setProperty('--y',(e.clientY-r.top)+'px')}));
+const ph=document.getElementById('phone');
+if(matchMedia('(hover:hover)').matches){addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;ph.style.transform='perspective(900px) rotateY('+(x*8)+'deg) rotateX('+(-y*6)+'deg)'},{passive:true})}
+}
+}
 </script>
 </body>
 </html>
